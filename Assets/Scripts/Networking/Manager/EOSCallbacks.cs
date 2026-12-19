@@ -1,5 +1,7 @@
 using Epic.OnlineServices;
 using Epic.OnlineServices.Connect;
+using FishNet;
+using FishNet.Transporting;
 using PlayEveryWare.EpicOnlineServices;
 using UnityEngine;
 
@@ -97,5 +99,23 @@ public static class EOSCallbacks
         {
             Debug.LogError($"デバイスID生成失敗: リザルトコード: {callbackInfo.ResultCode}");
         }
+    }
+
+    /// <summary>
+    /// セッションへの接続処理が完了した際のコールバック
+    /// </summary>
+    /// <param name="args">接続処理結果</param>
+    public static void OnChangeClientConnectionState(ClientConnectionStateArgs args)
+    {
+        if(args.ConnectionState == LocalConnectionState.Started)
+        {
+            Debug.Log("ルームに接続しました。");
+        }
+        else
+        {
+            Debug.LogError("ルーム接続に失敗しました。");
+        }
+
+        InstanceFinder.ClientManager.OnClientConnectionState -= OnChangeClientConnectionState;
     }
 }
