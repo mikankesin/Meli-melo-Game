@@ -107,3 +107,7 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# EOS設定（ClientSecret等を含むため公開リポジトリに入れない。各自ローカルに配置）
+/[Aa]ssets/[Ss]treaming[Aa]ssets/EOS/
+/[Aa]ssets/[Ss]treaming[Aa]ssets/EOS.meta
