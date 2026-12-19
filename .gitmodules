@@ -1,3 +1,6 @@
 [submodule "Assets/ThirdParty"]
 	path = Assets/ThirdParty
 	url = https://github.com/mikankesin/Meli-melo-Thirdparty.git
+[submodule "Assets/StreamingAssets/EOS"]
+	path = Assets/StreamingAssets/EOS
+	url = https://github.com/mikankesin/Meli-melo-EOSConfig.git
