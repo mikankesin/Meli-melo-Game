@@ -113,9 +113,27 @@ public static class EOSCallbacks
         }
         else
         {
-            Debug.LogError("ルーム接続に失敗しました。");
+            Debug.LogError($"ルーム接続に失敗しました。接続状態: {args.ConnectionState}");
         }
 
         InstanceFinder.ClientManager.OnClientConnectionState -= OnChangeClientConnectionState;
+    }
+
+    /// <summary>
+    /// サーバーへの接続処理が完了した際のコールバック
+    /// </summary>
+    /// <param name="args">接続処理結果</param>
+    public static void OnChangeServerConnectionState(ServerConnectionStateArgs args)
+    {
+        if(args.ConnectionState == LocalConnectionState.Started)
+        {
+            Debug.Log("サーバーに接続しました。");
+        }
+        else
+        {
+            Debug.LogError($"サーバー接続に失敗しました。接続状態: {args.ConnectionState}");
+        }
+
+        InstanceFinder.ServerManager.OnServerConnectionState -= OnChangeServerConnectionState;
     }
 }

@@ -13,9 +13,7 @@ public static class EOSSessionManager
     public static void StartRoom()
     {
         InstanceFinder.ServerManager.StartConnection();
-        InstanceFinder.ClientManager.StartConnection();
-
-        InstanceFinder.ClientManager.OnClientConnectionState += EOSCallbacks.OnChangeClientConnectionState;
+        InstanceFinder.ServerManager.OnServerConnectionState += EOSCallbacks.OnChangeServerConnectionState;
     }
 
     /// <summary>
